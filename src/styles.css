@@ -295,3 +295,22 @@ button:disabled { opacity: .45; cursor: default; }
 @media (max-width: 760px) {
   .featured-work { grid-template-columns: 1fr; }
 }
+
+.mobile-projects { display: none; }
+@media (max-width: 760px), (max-height: 500px) {
+  .project-wall a { padding: 32px 12px; }
+  .project-wall strong, .project-wall a > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .mobile-projects { display: grid; margin-top: 1.25rem; }
+  .mobile-projects a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+    gap: .5rem;
+    border-top: 1px solid #cfccc1;
+    font-size: .95rem;
+    color: var(--ink);
+    text-underline-offset: 3px;
+  }
+  .mobile-projects a > span { white-space: nowrap; color: var(--accent-ink); font-size: .875rem; }
+}

@@ -155,9 +155,11 @@ for (const mobile of [false, true]) {
     await next(page)
     await expect(page.getByText('5 / 5', { exact: true })).toBeVisible()
     if (!webglFallback) {
-      for (const card of await page.locator('.project-wall a').all()) await card.click({ trial: true })
       await expect(page.locator('.project-wall a')).toHaveCount(3)
+      for (const card of await page.locator('.project-wall a').all()) await card.click({ trial: true })
     }
+    const mobileLinks = page.locator('.mobile-projects a')
+    if (mobile) await expect(mobileLinks.first()).toBeVisible()
     await page.getByRole('button', { name: 'EXPLORE MY WORK →' }).click()
     await expect(page.getByRole('dialog')).toBeVisible()
     const featured = page.getByRole('dialog').locator('.featured-work a')
@@ -166,6 +168,7 @@ for (const mobile of [false, true]) {
       const url = `https://github.com/Angry-TacoZ/${repo}`
       await expect(featured.nth(index)).toHaveAttribute('href', url)
       await expect.poll(() => featured.nth(index).locator('img').evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
+      if (mobile) await expect(mobileLinks.nth(index)).toHaveAttribute('href', url)
       if (!webglFallback) await expect(page.locator('.project-wall a').nth(index)).toHaveAttribute('href', url)
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
