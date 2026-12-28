@@ -1,4 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion'
+import { featuredProjects } from './projects'
 import type { Station } from '../museum/stations'
 
 const sources: Record<string, { url: string, label: string }> = {
@@ -21,6 +22,15 @@ export function ExhibitOverlay({ station, moving, reducedMotion, onContinue, onP
         <p className="station-summary">{text}</p>
         {sources[station.id] && <a className="source-link" href={sources[station.id].url} target="_blank" rel="noreferrer">{sources[station.id].label} ↗<span className="sr-only"> (new tab)</span></a>}
         {station.id === 'james' && <div className="exhibit-actions"><button className="portfolio-cta" disabled={moving} onClick={onPrevious} aria-label="Previous exhibit">← PREVIOUS</button><button className="portfolio-cta" onClick={onPortfolio}>EXPLORE MY WORK →</button></div>}
+        {station.id === 'james' && (
+          <nav className="mobile-projects" aria-label="Project repositories">
+            {featuredProjects.map(project => (
+              <a key={project.url} href={project.url} target="_blank" rel="noopener noreferrer">
+                {project.title}<span>GitHub ↗<span className="sr-only"> (new tab)</span></span>
+              </a>
+            ))}
+          </nav>
+        )}
         {station.nextLabel && <button className="mobile-next" disabled={moving} onClick={onContinue}>{moving ? 'MOVING…' : station.nextLabel}</button>}
       </motion.section>
     </AnimatePresence>

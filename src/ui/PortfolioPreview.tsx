@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect, useRef } from 'react'
+import { ProjectCards } from './ProjectCards'
 import { projects } from './projects'
 
 export function PortfolioPreview({ open, onClose, reducedMotion }: { open: boolean, onClose: () => void, reducedMotion: boolean }) {
@@ -31,7 +32,8 @@ export function PortfolioPreview({ open, onClose, reducedMotion }: { open: boole
               <div><p className="panel-kicker">JAMES LANE / SELECTED WORK</p><h2 id="portfolio-title">From idea to interface.</h2></div>
               <button ref={closeRef} className="close-button" onClick={onClose}>Close</button>
             </div>
-            <p className="portfolio-intro">Interfaces for understanding a decision, changing it, and seeing what happens next. Three projects, with the implementation open for inspection.</p>
+            <ProjectCards />
+            <h3>More work</h3>
             <div className="selected-projects">
               {projects.map((project, index) => (
                 <article key={project.title}>

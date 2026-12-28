@@ -1,3 +1,28 @@
+// The same three illustrated projects appear on the wall and in the accessible preview.
+export const featuredProjects = [
+  {
+    title: 'Verified Cruise Control',
+    category: 'Automotive AI',
+    image: 'cruise',
+    description: 'Does the car have the features the seller claims? I compare listing photos with vehicle documentation and show reviewers the evidence behind each finding.',
+    url: 'https://github.com/Angry-TacoZ/verified-cruise-control',
+  },
+  {
+    title: 'CogFit Jobs',
+    category: 'Career tools',
+    image: 'cogfit',
+    description: 'What would a typical workday feel like? I built CogFit to compare a job posting with how someone works, what they’ve done and what they need to succeed.',
+    url: 'https://github.com/Angry-TacoZ/cogfit-jobs',
+  },
+  {
+    title: 'Conquestlands',
+    category: 'Multiplayer game design',
+    image: 'conquestlands',
+    description: 'Spend your resources on better tools or claim territory before your opponent does? In this Godot survival prototype, even a captured outpost can change hands.',
+    url: 'https://github.com/Angry-TacoZ/Conquestlands',
+  },
+].map(project => ({ ...project, image: `${import.meta.env.BASE_URL}projects/${project.image}.webp` }))
+
 // Public repository READMEs reviewed 2026-09-06. No client outcomes are implied.
 export const projects = [
   {

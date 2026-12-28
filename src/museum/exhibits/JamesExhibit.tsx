@@ -1,11 +1,13 @@
 import { Edges, Html } from '@react-three/drei'
-import { IllustratedPlacard } from './IllustratedPlacard'
+import { useThree } from '@react-three/fiber'
+import { ProjectCards } from '../../ui/ProjectCards'
 import { TargetedSpotLight } from '../TargetedSpotLight'
 import { PortraitMural } from './PortraitMural'
 import { ConstructionTape } from './ConstructionTape'
 import { portraitFrames } from '../framing'
 
 export function JamesExhibit({ active }: { active: boolean }) {
+  const height = useThree(state => state.size.height)
   return (
     <group>
       {[-3.7, -2.8, -1.9, -1, -0.1, 0.8, 1.7, 2.6, 3.5].map((offset) => (
@@ -22,7 +24,11 @@ export function JamesExhibit({ active }: { active: boolean }) {
           <div className="portrait-label">JAMES LANE</div>
         </Html>
       )}
-      {active && <IllustratedPlacard variant="james" position={[5.25, 3.15, -29.03]} />}
+      {active && (
+        <Html center position={[5.95, 3.70, -29]} distanceFactor={height / 160} zIndexRange={[3, 0]}>
+          <ProjectCards wall />
+        </Html>
+      )}
       <group position={[8.8, 1.5, -28.1]} rotation={[0, 0, -0.13]}>
         {[0, 0.58].map((x) => <mesh key={x} position={[x, 0, 0]}><boxGeometry args={[0.09, 3.1, 0.1]} /><meshStandardMaterial color="#a3a49e" roughness={1} /><Edges color="#292a26" threshold={10} /></mesh>)}
         {[-1.2, -0.65, -0.1, 0.45, 1].map((y) => <mesh key={y} position={[0.29, y, 0]}><boxGeometry args={[0.72, 0.07, 0.1]} /><meshStandardMaterial color="#a3a49e" roughness={1} /><Edges color="#292a26" threshold={10} /></mesh>)}
