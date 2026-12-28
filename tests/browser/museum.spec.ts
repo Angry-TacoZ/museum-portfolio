@@ -154,8 +154,20 @@ for (const mobile of [false, true]) {
     await expect(page.getByRole('slider', { name: 'Gravity', exact: true })).toHaveValue('10')
     await next(page)
     await expect(page.getByText('5 / 5', { exact: true })).toBeVisible()
+    if (!webglFallback) {
+      for (const card of await page.locator('.project-wall a').all()) await card.click({ trial: true })
+      await expect(page.locator('.project-wall a')).toHaveCount(3)
+    }
     await page.getByRole('button', { name: 'EXPLORE MY WORK →' }).click()
     await expect(page.getByRole('dialog')).toBeVisible()
+    const featured = page.getByRole('dialog').locator('.featured-work a')
+    const repos = ['verified-cruise-control', 'cogfit-jobs', 'Conquestlands']
+    for (const [index, repo] of repos.entries()) {
+      const url = `https://github.com/Angry-TacoZ/${repo}`
+      await expect(featured.nth(index)).toHaveAttribute('href', url)
+      await expect.poll(() => featured.nth(index).locator('img').evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
+      if (!webglFallback) await expect(page.locator('.project-wall a').nth(index)).toHaveAttribute('href', url)
+    }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     await page.keyboard.press('Escape')
     await page.getByRole('link', { name: /^JAMES LANE/ }).click()
